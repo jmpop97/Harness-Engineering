@@ -61,9 +61,9 @@ npm run dev
 docker compose up --build
 ```
 
-- 프론트(nginx): `http://localhost:3000` (또는 `.env`의 `FRONTEND_PORT`로 호스트 포트 매핑)
-- 백엔드: `http://localhost:18000/health/check`
-- MySQL: `localhost:13306`
+- 프론트(nginx): `http://localhost:3000` (또는 `.env(.env.default)`의 `DOCKER_FRONTEND_PORT`)
+- 백엔드: `http://localhost:18000/health/check` (또는 `.env(.env.default)`의 `DOCKER_BACKEND_PORT`)
+- MySQL: `localhost:13306` (또는 `.env(.env.default)`의 `DOCKER_DB_PORT`)
 
 ## API
 

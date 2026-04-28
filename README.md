@@ -67,5 +67,16 @@ docker compose up --build
 
 ## API
 
+- 백엔드 API 문서: [BACKEND_API.md](/C:/Users/user/Desktop/projects/work/000_test/andrej_karpathy_skills/000_backServer/BACKEND_API.md)
 - 백엔드 직접 호출: `GET /health/check`
 - 프록시 경유(프론트에서 호출): `GET /api/health/check`
+
+헬스체크 응답 예시
+
+```json
+{
+  "app": "healthCheck",
+  "ok": true,
+  "version": "<BACKEND_VERSION>"
+}
+```

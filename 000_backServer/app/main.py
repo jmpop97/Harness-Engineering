@@ -1,11 +1,16 @@
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.modules.health.router import router as health_router
+from app.modules.googleForms.router import router as forms_router
 
 
-app = FastAPI(title="BackServer", version="0.1.0")
+logger = logging.getLogger(__name__)
+
+app = FastAPI(title="BackServer", version=settings.backend_version)
 
 origins = [o.strip() for o in (settings.backend_cors_origins or "").split(",") if o.strip()]
 if origins:
@@ -18,4 +23,11 @@ if origins:
     )
 
 
-app.include_router(health_router, prefix="")
+app.include_router(health_router, prefix="/health")
+app.include_router(forms_router, prefix="/google")
+
+
+@app.on_event("startup")
+async def _log_effective_google_service_account_file() -> None:
+    # Log to container stdout (docker logs) for debugging env/config.
+    logger.info("settings.google_service_account_file=%s", settings.google_service_account_file)

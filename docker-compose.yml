@@ -24,6 +24,10 @@ services:
       - ./.env.default
     environment:
       MYSQL_HOST: db
+    volumes:
+      - ./.env.default:/app/.env.default:ro
+      - ./.env:/app/.env:ro
+      - ./google.json:/app/google.json:ro
     ports:
       - "${DOCKER_BACKEND_PORT:-8000}:8000"
     depends_on:

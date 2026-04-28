@@ -1,6 +1,9 @@
 .env
 .env.*.local
 
+# Secrets (local only)
+google.json
+
 # Python
 __pycache__/
 *.py[cod]

@@ -162,6 +162,20 @@ class Settings(BaseSettings):
         validation_alias="GOOGLE_FORMS_SCOPES",
     )
 
+    # Google Drive (for image uploads)
+    # Requires the service account to have access to the target Drive (and optional folder).
+    # Default uses drive.file (app-created files), which is usually enough for uploads + permission changes.
+    google_drive_scopes: str = Field(
+        default="https://www.googleapis.com/auth/drive.file",
+        validation_alias="GOOGLE_DRIVE_SCOPES",
+    )
+    google_drive_upload_folder_id: Optional[str] = Field(default=None, validation_alias="GOOGLE_DRIVE_UPLOAD_FOLDER_ID")
+    google_drive_make_public: bool = Field(default=True, validation_alias="GOOGLE_DRIVE_MAKE_PUBLIC")
+    google_drive_max_upload_bytes: int = Field(default=10 * 1024 * 1024, validation_alias="GOOGLE_DRIVE_MAX_UPLOAD_BYTES")
+
+    # Used by frontend routing when URL is /google/form/ (no id).
+    google_default_form_id: Optional[str] = Field(default=None, validation_alias="GOOGLE_DEFAULT_FORM_ID")
+
     mysql_host: str = "db"
     mysql_port: int = 3306
     mysql_user: str = "app"

@@ -28,6 +28,8 @@ services:
       - ./.env.default:/app/.env.default:ro
       - ./.env:/app/.env:ro
       - ./google.json:/app/google.json:ro
+      # Dev convenience: pick up local backend code changes without rebuilding the image.
+      - ./000_backServer/app:/app/app:ro
     ports:
       - "${DOCKER_BACKEND_PORT:-8000}:8000"
     depends_on:

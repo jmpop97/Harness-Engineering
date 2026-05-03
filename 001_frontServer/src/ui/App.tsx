@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { getHealth } from "../features/health/api";
 import { getDefaultGoogleFormId } from "../features/googleForms/api";
+import { GoogleDrivePage } from "./GoogleDrivePage";
 import { GoogleFormEditorPage } from "./GoogleFormEditorPage";
 
 function usePathname() {
@@ -68,19 +69,38 @@ export function App() {
     return <GoogleFormEditorPage apiBase={apiBase} formId={formId} />;
   }
 
+  // - /google/drive/
+  const googleDriveMatch = pathname.match(/^\/google\/drive\/?$/);
+  if (googleDriveMatch) {
+    return <GoogleDrivePage apiBase={apiBase} navigate={navigate} />;
+  }
+
   return (
     <div className="page-sm">
       <h1 className="h1">FrontServer</h1>
       <div className="mt-8 subtle">health: {health}</div>
       <div className="mt-12">
         <div className="subtle text-13">Routes</div>
-        <button
-          type="button"
-          onClick={() => navigate("/google/form/")}
+        <a
           className="btn mt-6"
+          href="/google/form/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("/google/form/");
+          }}
         >
           Open default form
-        </button>
+        </a>
+        <a
+          className="btn mt-6"
+          href="/google/drive/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("/google/drive/");
+          }}
+        >
+          Open Google Drive CRUD
+        </a>
       </div>
     </div>
   );

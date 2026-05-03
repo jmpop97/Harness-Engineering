@@ -1,15 +1,18 @@
 from __future__ import annotations
 
+import re
 from typing import Any, Optional
 
 from fastapi import APIRouter, Body, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse, PlainTextResponse
 
 from app.core.config import settings
-from app.modules.googleForms.client import drive_upload_image, forms_api_request
+from app.modules.googleForms.form import drive_upload_image, forms_api_request
 
 
 router = APIRouter(tags=["googleForms"])
+
+_UPSTREAM_STATUS_RE = re.compile(r"\((\d{3})\)")
 
 
 def _to_fastapi_response(*, status_code: int, payload_json: Optional[Any], payload_text: str):
@@ -20,8 +23,17 @@ def _to_fastapi_response(*, status_code: int, payload_json: Optional[Any], paylo
 
 def _map_auth_error(e: ValueError) -> HTTPException:
     msg = str(e)
-    # This router no longer accepts caller-provided Authorization headers.
-    # All auth is service-account based, so ValueError here is a server-side misconfig.
+    # Preserve upstream Drive HTTP status codes when present.
+    m = _UPSTREAM_STATUS_RE.search(msg)
+    if m:
+        try:
+            code = int(m.group(1))
+        except Exception:
+            code = 500
+        if 400 <= code <= 599:
+            return HTTPException(status_code=code, detail=msg)
+
+    # Otherwise: ValueError here is typically a server-side misconfig (service account missing, etc).
     return HTTPException(status_code=500, detail=msg)
 
 
@@ -153,11 +165,9 @@ async def upload_image_to_google(
             folder_id=settings.google_drive_upload_folder_id,
             make_public=bool(settings.google_drive_make_public),
         )
-        print(f"log: {result}", flush=True)
         return JSONResponse(status_code=200, content=result)
     except HTTPException:
         raise
     except ValueError as e:
-        print(f"log: {e}", flush=True)
 
         raise _map_auth_error(e)

@@ -153,6 +153,12 @@ body {
   border: 1px solid var(--border-strong);
   background: var(--bg);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
 }
 
 .btn-primary {
@@ -161,6 +167,11 @@ body {
   background: var(--primary);
   color: #fff;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
 }
 
 .btn-primary[disabled] {
@@ -232,3 +243,25 @@ body {
   background: var(--bg-soft);
 }
 
+.drive-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+.drive-row-active {
+  border-color: var(--primary);
+}
+
+.drive-name {
+  min-width: 0;
+}
+
+.drive-actions {
+  display: flex;
+  gap: 8px;
+}

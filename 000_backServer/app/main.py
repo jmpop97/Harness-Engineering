@@ -4,7 +4,6 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.modules.googleDrive.router import router as drive_router
 from app.modules.health.router import router as health_router
 from app.modules.googleForms.router import router as forms_router
 
@@ -26,7 +25,6 @@ if origins:
 
 app.include_router(health_router, prefix="/health")
 app.include_router(forms_router, prefix="/google")
-app.include_router(drive_router, prefix="/google")
 
 
 @app.on_event("startup")
